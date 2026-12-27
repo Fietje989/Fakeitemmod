@@ -5,6 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Ordnerstruktur automatisch fixen
+        run: |
+          mkdir -p src/main/java/de/fakeitem/mixin src/main/resources
+          mv FakeItemClient.java src/main/java/de/fakeitem/ 2>/dev/null || true
+          mv *Mixin.java src/main/java/de/fakeitem/mixin/ 2>/dev/null || true
+          mv fabric.mod.json fakeitem.mixins.json src/main/resources/ 2>/dev/null || true
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 25 }
       - uses: gradle/actions/setup-gradle@v4
