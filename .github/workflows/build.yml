@@ -11,4 +11,4 @@ jobs:
         with: { gradle-version: 9.8.2 }
       - run: gradle build
       - uses: actions/upload-artifact@v4
-        with: { name: fakeitem-jar, path: build/libs/fakeitem-1.0.0.jar }
+        with: { name: fakeitem-jar, path: build/libs/*.jar }
